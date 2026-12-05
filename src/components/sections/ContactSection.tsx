@@ -10,11 +10,11 @@ export default function ContactSection() {
         formulario y te responderé a la brevedad.
       </p>
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,36rem)_1fr] lg:items-start">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,36rem)_1fr]">
         <ContactForm />
 
-        <div className="flex justify-end lg:justify-self-end">
-          <ul className="flex flex-wrap items-center justify-end gap-3 lg:flex-col lg:items-end">
+        <div className="flex justify-center lg:h-full lg:items-center">
+          <ul className="flex flex-wrap items-center justify-center gap-3 lg:flex-col">
             {socialLinks.map((link) => (
               <li key={link.label}>
                 <a
