@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portafolio — Luis Castro
 
-## Getting Started
+Portafolio personal construido con Next.js (App Router), React, TypeScript y
+Tailwind CSS.
 
-First, run the development server:
+## Stack
+
+- [Next.js 16](https://nextjs.org) con App Router y Turbopack
+- [React 19](https://react.dev)
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS 4](https://tailwindcss.com)
+- [Resend](https://resend.com) para el formulario de contacto
+- pnpm
+
+## Desarrollo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+La aplicación queda disponible en [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script       | Descripción                          |
+| ------------ | ------------------------------------ |
+| `pnpm dev`   | Servidor de desarrollo               |
+| `pnpm build` | Build de producción                  |
+| `pnpm start` | Sirve el build de producción         |
+| `pnpm lint`  | Ejecuta ESLint                       |
 
-## Learn More
+## Estructura
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/
+├── app/                 # Layout, página principal y estilos globales
+├── components/
+│   └── sections/        # Secciones de la página
+└── lib/
+    └── site.ts          # Datos del sitio y enlaces sociales
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Los datos personales y los enlaces sociales se editan en `src/lib/site.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Formulario de contacto
 
-## Deploy on Vercel
+El formulario usa un Server Action (`src/lib/actions/contact.ts`) que envía los
+mensajes con Resend. El correo de destino nunca se expone en el cliente.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Crea una cuenta en [Resend](https://resend.com) y genera una API key.
+2. Verifica el dominio o remitente que usarás en `CONTACT_FROM_EMAIL`.
+3. Copia `.env.example` a `.env.local` y completa las variables:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+cp .env.example .env.local
+```
+
+| Variable             | Descripción                                      |
+| -------------------- | ------------------------------------------------ |
+| `RESEND_API_KEY`     | API key de Resend                                |
+| `CONTACT_TO_EMAIL`   | Correo que recibe los mensajes                   |
+| `CONTACT_FROM_EMAIL` | Remitente verificado en Resend                   |
+
+Sin estas variables el formulario muestra un aviso de que no está disponible.
