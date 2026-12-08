@@ -126,7 +126,7 @@ export default function ContactForm() {
         )}
       </div>
 
-      <div aria-hidden="true" className="absolute -left-[9999px] top-0">
+      <div aria-hidden="true" className="absolute top-0 -left-[9999px]">
         <label htmlFor="contact-company">Empresa</label>
         <input
           id="contact-company"
