@@ -14,7 +14,7 @@ export default function ContactSection() {
         <ContactForm />
 
         <div className="flex justify-center lg:h-full lg:items-center">
-          <ul className="flex flex-wrap items-center justify-center gap-3 lg:flex-col">
+          <ul className="flex flex-wrap items-center justify-center gap-3">
             {socialLinks.map((link) => (
               <li key={link.label}>
                 <a
