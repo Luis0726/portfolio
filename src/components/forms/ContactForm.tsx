@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useActionState, useEffect, useRef } from "react";
 import {
   sendContactMessage,
@@ -126,7 +127,7 @@ export default function ContactForm() {
         )}
       </div>
 
-      <div aria-hidden="true" className="absolute top-0 -left-[9999px]">
+      <div aria-hidden="true" className="absolute top-0 left-[-9999px]">
         <label htmlFor="contact-company">Empresa</label>
         <input
           id="contact-company"
@@ -138,13 +139,15 @@ export default function ContactForm() {
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button
+        <motion.button
           type="submit"
           disabled={isPending}
+          whileTap={{ scale: 0.98 }}
+          transition={{ duration: 0.15, ease: "easeOut" }}
           className="inline-flex items-center justify-center rounded-lg bg-foreground px-4 py-2 font-mono text-sm text-background transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending ? "Enviando…" : "Enviar mensaje"}
-        </button>
+        </motion.button>
 
         <p
           aria-live="polite"

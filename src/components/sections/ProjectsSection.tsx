@@ -1,3 +1,4 @@
+import MotionListItem from "@/components/ui/MotionListItem";
 import Section from "@/components/ui/Section";
 
 const projects = [
@@ -22,10 +23,12 @@ export default function ProjectsSection() {
   return (
     <Section id="proyectos" title="Proyectos">
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
-          <li
+        {projects.map((project, index) => (
+          <MotionListItem
             key={project.title}
-            className="flex flex-col rounded-xl border border-foreground/10 p-6"
+            delay={index * 0.07}
+            hover
+            className="flex flex-col rounded-xl border border-foreground/10 p-6 transition-shadow hover:shadow-lg"
           >
             <h3 className="mb-3 text-xl font-semibold">{project.title}</h3>
             <p className="mb-6 text-sm leading-7 text-foreground/70">
@@ -41,7 +44,7 @@ export default function ProjectsSection() {
                 </li>
               ))}
             </ul>
-          </li>
+          </MotionListItem>
         ))}
       </ul>
     </Section>
