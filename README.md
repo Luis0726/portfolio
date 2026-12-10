@@ -9,6 +9,7 @@ Tailwind CSS.
 - [React 19](https://react.dev)
 - [TypeScript](https://www.typescriptlang.org)
 - [Tailwind CSS 4](https://tailwindcss.com)
+- [Motion](https://motion.dev) para las animaciones
 - [Resend](https://resend.com) para el formulario de contacto
 - pnpm
 
